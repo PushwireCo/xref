@@ -10,11 +10,10 @@ import {
   Platform,
   ActivityIndicator,
 } from 'react-native';
-import * as AppleAuthentication from 'expo-apple-authentication';
 import { useAuth } from '@/lib/auth';
 
 export default function LoginScreen() {
-  const { signInWithApple, signInWithEmail, signUpWithEmail } = useAuth();
+  const { signInWithEmail, signUpWithEmail } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isSignUp, setIsSignUp] = useState(false);
@@ -41,17 +40,6 @@ export default function LoginScreen() {
     }
   };
 
-  const handleAppleSignIn = async () => {
-    setLoading(true);
-    try {
-      await signInWithApple();
-    } catch (error: any) {
-      Alert.alert('Error', error.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -62,22 +50,6 @@ export default function LoginScreen() {
         <Text style={styles.subtitle}>
           Capture ideas from X and the web
         </Text>
-
-        <View style={styles.appleButtonContainer}>
-          <AppleAuthentication.AppleAuthenticationButton
-            buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
-            buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
-            cornerRadius={8}
-            style={styles.appleButton}
-            onPress={handleAppleSignIn}
-          />
-        </View>
-
-        <View style={styles.divider}>
-          <View style={styles.dividerLine} />
-          <Text style={styles.dividerText}>or</Text>
-          <View style={styles.dividerLine} />
-        </View>
 
         <TextInput
           style={styles.input}
@@ -152,29 +124,6 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: 48,
     color: '#666',
-  },
-  appleButtonContainer: {
-    alignItems: 'center',
-    marginBottom: 24,
-  },
-  appleButton: {
-    width: '100%',
-    height: 50,
-  },
-  divider: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 24,
-  },
-  dividerLine: {
-    flex: 1,
-    height: 1,
-    backgroundColor: '#e0e0e0',
-  },
-  dividerText: {
-    marginHorizontal: 16,
-    color: '#999',
-    fontSize: 14,
   },
   input: {
     borderWidth: 1,

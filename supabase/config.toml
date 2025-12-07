@@ -10,7 +10,7 @@ max_rows = 1000
 
 [db]
 port = 54322
-major_version = 15
+major_version = 17
 
 [studio]
 enabled = true
@@ -43,7 +43,7 @@ double_confirm_changes = true
 enable_confirmations = true
 
 [auth.external.apple]
-enabled = true
+enabled = false
 
 [analytics]
 enabled = false
